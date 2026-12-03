@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdCheck Digital — คู่มือรู้ทันและสร้างสื่อโฆษณาอย่างโปร่งใสในธุรกิจออนไลน์</title>
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้า Google Fonts: Prompt และ Sarabun สำหรับภาษาไทยที่สวยงามและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Lucide Icons สำหรับไอคอนที่คมชัดและทันสมัย -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#16284C',
+                            900: '#0F172A',
+                            950: '#090E1A',
+                        },
+                        emerald: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .font-sarabun {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* ตกแต่งลายตารางพื้นหลัง Hero Section แบบโปร่งแสง */
+        .hero-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px), radial-gradient(rgba(56, 189, 248, 0.1) 1px, #0F172A 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        /* แอนิเมชันลอยตัวนุ่มนวลสำหรับ UI Card */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- ==================== แถบนำทางหลัก (Navigation Bar - 7 หน้าบังคับ) ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- โลโก้เว็บไซต์ -->
+                <a href="#home" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-center text-emerald-400 shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold tracking-tight text-navy-900 leading-none">
+                            AdCheck <span class="text-emerald-600">Digital</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 mt-1">รายวิชา DBT467 • สื่อโฆษณาโปร่งใส</span>
+                    </div>
+                </a>
+
+                <!-- เมนูสำหรับหน้าจอ Desktop (ครบทั้ง 7 หน้าบังคับ) -->
+                <nav class="hidden xl:flex items-center gap-1" id="desktop-nav">
+                    <a href="#home" data-route="home" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-4 h-4"></i> หน้าแรก
+                    </a>
+                    <a href="#digital-law" data-route="digital-law" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="scale" class="w-4 h-4"></i> กฎหมายดิจิทัล
+                    </a>
+                    <a href="#digital-ethics" data-route="digital-ethics" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="heart-handshake" class="w-4 h-4"></i> จริยธรรมดิจิทัล
+                    </a>
+                    <a href="#digital-security" data-route="digital-security" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-4 h-4"></i> ความปลอดภัยดิจิทัล
+                    </a>
+                    <a href="#case-study" data-route="case-study" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="folder-search" class="w-4 h-4"></i> กรณีศึกษา
+                    </a>
+                    <a href="#quiz" data-route="quiz" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i> แบบทดสอบ
+                    </a>
+                    <a href="#references" data-route="references" class="nav-link px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4"></i> แหล่งอ้างอิงและผู้จัดทำ
+                    </a>
+                </nav>
+
+                <!-- ปุ่มเปิดเมนูบนมือถือ / แท็บเล็ต -->
+                <div class="xl:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-2.5 rounded-xl text-slate-600 hover:text-navy-900 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="เปิดเมนูหลัก">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- เมนู Dropdown สำหรับหน้าจอมือถือ / แท็บเล็ต -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 shadow-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5" id="mobile-nav">
+                <a href="#home" data-route="home" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">1</span>
+                    หน้าแรก (Home)
+                </a>
+                <a href="#digital-law" data-route="digital-law" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">2</span>
+                    กฎหมายดิจิทัล (Digital Law)
+                </a>
+                <a href="#digital-ethics" data-route="digital-ethics" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">3</span>
+                    จริยธรรมดิจิทัล (Digital Ethics)
+                </a>
+                <a href="#digital-security" data-route="digital-security" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">4</span>
+                    ความปลอดภัยดิจิทัล (Digital Security)
+                </a>
+                <a href="#case-study" data-route="case-study" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">5</span>
+                    กรณีศึกษา (Case Study)
+                </a>
+                <a href="#quiz" data-route="quiz" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">6</span>
+                    แบบทดสอบ (Quiz)
+                </a>
+                <a href="#references" data-route="references" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 sm:col-span-2">
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold">7</span>
+                    แหล่งอ้างอิงและผู้จัดทำ (References and Credits)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== พื้นที่แสดงผลหลัก (Main Content Area) ==================== -->
+    <main class="flex-grow">
+        
+        <!-- =========================================================================
+             หน้าที่ 1: หน้าแรก (HOME VIEW) - แสดงผลเป็นหน้าหลักที่เปิดขึ้นมา
+             ========================================================================= -->
+        <div id="view-home" class="page-view">
+            
+            <!-- 1. HERO SECTION -->
+            <section class="hero-pattern relative overflow-hidden text-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+                <!-- แสงฟุ้งตกแต่งพื้นหลัง -->
+                <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 rounded-full bg-sky-500/15 blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                        
+                        <!-- คอลัมน์ซ้าย: ข้อความหลักและปุ่ม CTA -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <!-- ป้ายกำกับรายวิชา -->
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-emerald-300 text-xs sm:text-sm font-medium">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                รายวิชา DBT467 กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล
+                            </div>
+
+                            <!-- หัวข้อประเด็น -->
+                            <div class="space-y-3">
+                                <span class="inline-block text-emerald-400 font-semibold tracking-wide text-sm uppercase">
+                                    ประเด็นศึกษา: ข้อความหลอกลวงในธุรกิจออนไลน์
+                                </span>
+                                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white">
+                                    AdCheck <span class="text-emerald-400">Digital</span>
+                                    <span class="block text-xl sm:text-2xl lg:text-3xl font-medium text-slate-200 mt-2 leading-snug">
+                                        คู่มือรู้ทันและสร้างสื่อโฆษณาอย่างโปร่งใสในธุรกิจออนไลน์
+                                    </span>
+                                </h1>
+                            </div>
+
+                            <!-- คำอธิบายประเด็นหลัก -->
+                            <p class="font-sarabun text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                แหล่งเรียนรู้เพื่อส่งเสริมการสื่อสารและการโฆษณาในธุรกิจออนไลน์อย่างถูกต้องตามกฎหมาย ไม่ใช้ข้อความอันเป็นเท็จ เกินจริง หรือชวนเชื่อให้เข้าใจผิด รวมถึงแนวทางการป้องกันและรับมือการแอบอ้างหลอกลวงผ่านช่องทางดิจิทัลอย่างเป็นระบบ
+                            </p>
+
+                            <!-- ปุ่ม Call-to-Action (CTA) หลักและรอง -->
+                            <div class="pt-2 flex flex-col sm:flex-row flex-wrap gap-3.5">
+                                <a href="#quiz" onclick="navigateTo('quiz', 'pre')" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-semibold text-base shadow-lg shadow-emerald-500/25 transition-all hover:-translate-y-0.5">
+                                    <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                    เข้าสู่บทเรียน (ทำ Pre-Test ก่อนเริ่มเรียน)
+                                </a>
+                                <a href="#digital-law" onclick="navigateTo('digital-law')" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-base backdrop-blur-sm transition-all hover:-translate-y-0.5">
+                                    <i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i>
+                                    สำรวจเนื้อหาบทเรียน
+                                </a>
+                                <a href="#case-study" onclick="navigateTo('case-study')" class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-medium text-base backdrop-blur-sm transition-all hover:-translate-y-0.5">
+                                    <i data-lucide="search-check" class="w-5 h-5 text-sky-400"></i>
+                                    กรณีศึกษา
+                                </a>
+                            </div>
+
+                            <!-- สถิติ/จุดเด่นย่อยใต้ปุ่ม -->
+                            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 max-w-lg">
+                                <div>
+                                    <div class="text-xl sm:text-2xl font-bold text-white">3 มิติ</div>
+                                    <div class="text-xs text-slate-400">กฎหมาย • จริยธรรม • ความปลอดภัย</div>
+                                </div>
+                                <div>
+                                    <div class="text-xl sm:text-2xl font-bold text-emerald-400">100%</div>
+                                    <div class="text-xs text-slate-400">เนื้อหาอ้างอิงกฎหมายไทย</div>
+                                </div>
+                                <div>
+                                    <div class="text-xl sm:text-2xl font-bold text-white">7 หน้า</div>
+                                    <div class="text-xs text-slate-400">โครงสร้างการเรียนรู้ครบวงจร</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- คอลัมน์ขวา: กราฟิก UI แสดงตัวอย่างการตรวจสอบโฆษณา (Ad Check Preview Card) -->
+                        <div class="lg:col-span-5">
+                            <div class="animate-float bg-white text-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-200/80 max-w-md mx-auto">
+                                <!-- ส่วนหัวของการ์ด UI -->
+                                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                            <i data-lucide="scan-search" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-sm font-bold text-navy-900">AdCheck Scanner</h3>
+                                            <p class="text-[11px] text-slate-500">ตัวอย่างระบบคัดกรองความโปร่งใสโฆษณา</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 flex items-center gap-1">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Interactive
+                                    </span>
+                                </div>
+
+                                <!-- ตัวเลือกสลับดูตัวอย่างโฆษณา (โฆษณาเสี่ยง vs โฆษณาโปร่งใส) -->
+                                <div class="mt-4 bg-slate-100 p-1 rounded-xl grid grid-cols-2 gap-1 text-xs font-medium">
+                                    <button type="button" id="btn-sample-risk" onclick="toggleAdPreview('risk')" class="py-2 px-3 rounded-lg bg-white text-rose-600 shadow-sm transition-all flex items-center justify-center gap-1.5">
+                                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> ตัวอย่างคำโฆษณาเสี่ยง
+                                    </button>
+                                    <button type="button" id="btn-sample-safe" onclick="toggleAdPreview('safe')" class="py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5">
+                                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ตัวอย่างโฆษณาโปร่งใส
+                                    </button>
+                                </div>
+
+                                <!-- เนื้อหาตัวอย่างโฆษณาเสี่ยง (ค่าเริ่มต้น) -->
+                                <div id="preview-content-risk" class="mt-4 space-y-3.5">
+                                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/80">
+                                        <div class="flex items-center justify-between text-xs text-rose-700 font-semibold mb-1.5">
+                                            <span>โพสต์โฆษณาบนโซเชียลมีเดีย</span>
+                                            <span class="px-2 py-0.5 bg-rose-100 rounded text-[10px]">พบความเสี่ยงสูง</span>
+                                        </div>
+                                        <p class="font-sarabun text-sm text-slate-700 italic">
+                                            "ครีมหน้าใสสูตรแพทย์ ทาคืนเดียวฝ้าหายขาด 100% การันตีเห็นผลทุกคน ไม่เห็นผลยินดีคืนเงิน 10 เท่า! (ใช้ภาพรีวิวตัดต่อ)"
+                                        </p>
+                                    </div>
+
+                                    <!-- รายการตรวจสอบ -->
+                                    <div class="space-y-2 text-xs">
+                                        <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                                            <div>
+                                                <span class="font-semibold text-slate-800">เข้าข่ายโฆษณาเกินจริง (Overclaim):</span>
+                                                <span class="text-slate-600 block font-sarabun">ใช้คำว่า "หายขาด 100%" ผิด พ.ร.บ. คุ้มครองผู้บริโภคฯ มาตรา 22</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                            <i data-lucide="x-circle" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                                            <div>
+                                                <span class="font-semibold text-slate-800">ข้อมูลอันเป็นเท็จ / แอบอ้าง:</span>
+                                                <span class="text-slate-600 block font-sarabun">อ้างชื่อแพทย์และใช้ภาพตัดต่อ เสี่ยงผิด พ.ร.บ. คอมพิวเตอร์ฯ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- เนื้อหาตัวอย่างโฆษณาโปร่งใส (ซ่อนไว้เริ่มต้น) -->
+                                <div id="preview-content-safe" class="mt-4 space-y-3.5 hidden">
+                                    <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80">
+                                        <div class="flex items-center justify-between text-xs text-emerald-700 font-semibold mb-1.5">
+                                            <span>โพสต์โฆษณาที่ปรับปรุงตามเกณฑ์</span>
+                                            <span class="px-2 py-0.5 bg-emerald-100 rounded text-[10px]">ผ่านเกณฑ์โปร่งใส</span>
+                                        </div>
+                                        <p class="font-sarabun text-sm text-slate-700 italic">
+                                            "เซรั่มบำรุงผิวสูตรอ่อนโยน ช่วยให้ผิวดูชุ่มชื้นและกระจ่างใสขึ้นอย่างเป็นธรรมชาติ ผลลัพธ์ขึ้นอยู่กับสภาพผิวของแต่ละบุคคล เลขที่ใบรับจดแจ้ง 10-1-67XXXXX"
+                                        </p>
+                                    </div>
+
+                                    <!-- รายการตรวจสอบ -->
+                                    <div class="space-y-2 text-xs">
+                                        <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                            <div>
+                                                <span class="font-semibold text-slate-800">ระบุสรรพคุณตามความเป็นจริง:</span>
+                                                <span class="text-slate-600 block font-sarabun">ไม่ใช้คำโอ้อวดเกินจริง และระบุเงื่อนไขผลลัพธ์รายบุคคลชัดเจน</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                                            <div>
+                                                <span class="font-semibold text-slate-800">ตรวจสอบแหล่งที่มาได้:</span>
+                                                <span class="text-slate-600 block font-sarabun">แสดงเลขจดแจ้ง อย. และช่องทางติดต่อร้านค้าอย่างเป็นทางการ</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. ส่วนกลุ่มเป้าหมาย (TARGET AUDIENCE SECTION - 3 การ์ด) -->
+            <section class="py-16 lg:py-24 bg-white border-b border-slate-200/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- หัวข้อส่วน -->
+                    <div class="text-center max-w-3xl mx-auto mb-14">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold tracking-wide uppercase mb-3">
+                            <i data-lucide="users" class="w-3.5 h-3.5"></i> Target Audience
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">
+                            กลุ่มเป้าหมายของเว็บไซต์
+                        </h2>
+                        <p class="font-sarabun text-slate-600 text-base sm:text-lg mt-3">
+                            เนื้อหาและเครื่องมือภายใน AdCheck Digital ถูกออกแบบมาเพื่อตอบโจทย์ผู้ใช้งานในระบบนิเวศธุรกิจออนไลน์ทั้ง 3 กลุ่มหลัก
+                        </p>
+                    </div>
+
+                    <!-- การ์ดกลุ่มเป้าหมาย 3 ใบ -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- กลุ่มที่ 1 -->
+                        <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-7 border border-slate-200/80 hover:border-emerald-400/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-navy-900 text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                                <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                            </div>
+                            <div class="inline-block text-xs font-semibold text-emerald-600 mb-1.5">กลุ่มเป้าหมายที่ 1</div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                ผู้บริโภคและนักช้อปออนไลน์
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed flex-grow">
+                                ผู้ที่ซื้อสินค้าและบริการผ่านแพลตฟอร์มออนไลน์ โซเชียลมีเดีย หรือไลฟ์สด ที่ต้องการแนวทางตรวจสอบความน่าเชื่อถือของโฆษณาและร้านค้าก่อนตัดสินใจโอนเงิน
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-medium text-navy-800">
+                                <i data-lucide="shield" class="w-4 h-4 text-emerald-600"></i>
+                                <span>เน้นการรู้เท่าทันและปกป้องสิทธิผู้บริโภค</span>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มที่ 2 -->
+                        <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-7 border border-slate-200/80 hover:border-emerald-400/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                                <i data-lucide="megaphone" class="w-7 h-7"></i>
+                            </div>
+                            <div class="inline-block text-xs font-semibold text-emerald-600 mb-1.5">กลุ่มเป้าหมายที่ 2</div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                เจ้าของร้านค้าออนไลน์ ทีมการตลาด และครีเอเตอร์
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed flex-grow">
+                                ผู้ประกอบการ E-Commerce นักการตลาดดิจิทัล และอินฟลูเอนเซอร์ที่ผลิตคอนเทนต์หรือเขียนคำโฆษณาขายสินค้า ให้สามารถสื่อสารได้อย่างสร้างสรรค์โดยไม่ละเมิดกฎหมาย
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-medium text-navy-800">
+                                <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600"></i>
+                                <span>เน้นการสื่อสารการตลาดอย่างมีจริยธรรม</span>
+                            </div>
+                        </div>
+
+                        <!-- กลุ่มที่ 3 -->
+                        <div class="group bg-slate-50/70 hover:bg-white rounded-2xl p-7 border border-slate-200/80 hover:border-emerald-400/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                            <div class="w-14 h-14 rounded-2xl bg-sky-700 text-white flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-md">
+                                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                            </div>
+                            <div class="inline-block text-xs font-semibold text-emerald-600 mb-1.5">กลุ่มเป้าหมายที่ 3</div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                นักศึกษาและผู้เริ่มต้นทำธุรกิจ E-Commerce
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed flex-grow">
+                                ผู้เรียนในสายบริหารธุรกิจ เทคโนโลยีดิจิทัล และผู้ประกอบการหน้าใหม่ ที่ต้องการวางรากฐานการสร้างแบรนด์ที่โปร่งใส น่าเชื่อถือ และเติบโตได้อย่างยั่งยืนในระยะยาว
+                            </p>
+                            <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-medium text-navy-800">
+                                <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i>
+                                <span>เน้นการสร้างความเชื่อมั่นแบรนด์ระยะยาว</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ส่วนการนำความรู้ไปใช้ (HOW READERS CAN APPLY THIS KNOWLEDGE - 3 ขั้นตอน) -->
+            <section class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/70">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- หัวข้อส่วน -->
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                        <div class="max-w-2xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-900/5 text-navy-900 text-xs font-semibold tracking-wide uppercase mb-3">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-emerald-600"></i> Practical Application
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">
+                                ผู้อ่านจะนำความรู้ไปใช้อย่างไร?
+                            </h2>
+                            <p class="font-sarabun text-slate-600 text-base sm:text-lg mt-3">
+                                เปลี่ยนหลักกฎหมายและจริยธรรมให้เป็นแนวทางปฏิบัติจริงได้ทันทีใน 3 ด้านสำคัญ
+                            </p>
+                        </div>
+                        <a href="#quiz" onclick="navigateTo('quiz')" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-4 py-2.5 rounded-xl transition-colors self-start md:self-auto">
+                            <span>ทดสอบความเข้าใจของคุณ</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- การ์ด 3 ขั้นตอนการนำไปใช้ -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- ข้อที่ 1 -->
+                        <div class="relative bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 font-bold text-xl flex items-center justify-center border border-emerald-200">
+                                    01
+                                </span>
+                                <i data-lucide="search-check" class="w-7 h-7 text-slate-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                ตรวจสอบและคัดกรองโฆษณาก่อนซื้อ
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed mb-5">
+                                สามารถวิเคราะห์และแยกแยะคำโฆษณาเกินจริง (Overclaim) รีวิวหน้าม้า/รีวิวตัดต่อ รวมถึงสังเกตจุดผิดปกติของเพจปลอมแอบอ้างได้ด้วยตนเองก่อนตัดสินใจโอนเงิน
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>จับผิดคำกล่าวอ้างสรรพคุณเกินจริง</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>ตรวจสอบความโปร่งใสของเพจและบัญชีผู้ขาย</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- ข้อที่ 2 -->
+                        <div class="relative bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="w-12 h-12 rounded-2xl bg-navy-900 text-emerald-400 font-bold text-xl flex items-center justify-center shadow-sm">
+                                    02
+                                </span>
+                                <i data-lucide="pen-tool" class="w-7 h-7 text-slate-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                เขียนคำโฆษณาให้ถูกกฎหมาย
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed mb-5">
+                                ผู้ประกอบการและครีเอเตอร์สามารถสื่อสารจุดเด่น สรรพคุณ และเงื่อนไขโปรโมชันได้อย่างน่าสนใจและตรงไปตรงมา โดยไม่เข้าข่ายหลอกลวงผู้บริโภคตาม พ.ร.บ. คุ้มครองผู้บริโภคฯ และ พ.ร.บ. คอมพิวเตอร์ฯ
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>หลีกเลี่ยงคำต้องห้ามและข้อความกำกวม</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>แสดงเงื่อนไขและใบอนุญาตอย่างครบถ้วน</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- ข้อที่ 3 -->
+                        <div class="relative bg-white rounded-2xl p-8 border border-slate-200/90 shadow-sm hover:shadow-lg transition-shadow">
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 font-bold text-xl flex items-center justify-center border border-emerald-200">
+                                    03
+                                </span>
+                                <i data-lucide="siren" class="w-7 h-7 text-slate-300"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-900 mb-3">
+                                รับมือและแจ้งเบาะแสได้อย่างถูกต้อง
+                            </h3>
+                            <p class="font-sarabun text-slate-600 text-base leading-relaxed mb-5">
+                                รู้ลำดับขั้นตอนการรวบรวมพยานหลักฐานดิจิทัล การระงับความเสียหายเบื้องต้น และช่องทางร้องเรียนหน่วยงานภาครัฐที่เกี่ยวข้อง เมื่อตกเป็นเหยื่อหรือถูกร้านค้าปลอมแอบอ้างชื่อแบรนด์
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl">
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>วิธีบันทึกหลักฐาน URL แชท และสลิปโอนเงิน</span>
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                    <span>ช่องทางแจ้ง สคบ. / ตำรวจไซเบอร์ / อย.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ส่วนแผนผังบทเรียนทั้ง 7 หน้า (COURSE ROADMAP / QUICK NAVIGATION CARDS) -->
+            <section class="py-16 lg:py-24 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- หัวข้อส่วน -->
+                    <div class="text-center max-w-3xl mx-auto mb-14">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold tracking-wide uppercase mb-3">
+                            <i data-lucide="map" class="w-3.5 h-3.5"></i> Site Structure & Roadmap
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900">
+                            โครงสร้างเนื้อหาทั้ง 7 หน้าของเว็บไซต์
+                        </h2>
+                        <p class="font-sarabun text-slate-600 text-base sm:text-lg mt-3">
+                            สำรวจบทเรียนและเครื่องมือการเรียนรู้ครบทั้ง 7 หมวดตามโครงสร้างรายวิชา สามารถคลิกเลือกหน้าที่ต้องการศึกษาได้ทันที
+                        </p>
+                    </div>
+
+                    <!-- กริดการ์ดนำทางทั้ง 7 หน้า -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- หน้าที่ 1: หน้าแรก -->
+                        <div onclick="navigateTo('home')" class="cursor-pointer group rounded-2xl p-6 bg-navy-900 text-white border border-navy-800 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">หน้าที่ 1 • กำลังเปิดดู</span>
+                                    <i data-lucide="home" class="w-5 h-5 text-emerald-400"></i>
+                                </div>
+                                <h3 class="text-lg font-bold mb-2">หน้าแรก (Home)</h3>
+                                <p class="font-sarabun text-sm text-slate-300 leading-relaxed">
+                                    ภาพรวมโครงการ ประเด็นหลักของข้อความหลอกลวงในธุรกิจออนไลน์ กลุ่มเป้าหมาย และการนำความรู้ไปประยุกต์ใช้
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-medium text-emerald-400">
+                                <span>#home</span>
+                                <span>หน้าปัจจุบัน</span>
+                            </div>
+                        </div>
+
+                        <!-- หน้าที่ 2: กฎหมายดิจิทัล -->
+                        <a href="#digital-law" onclick="navigateTo('digital-law')" class="group rounded-2xl p-6 bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs font-bold transition-colors">หน้าที่ 2</span>
+                                    <i data-lucide="scale" class="w-5 h-5 text-navy-800 group-hover:text-emerald-600 transition-colors"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-2 group-hover:text-emerald-700 transition-colors">กฎหมายดิจิทัล (Digital Law)</h3>
+                                <p class="font-sarabun text-sm text-slate-600 leading-relaxed">
+                                    สรุป พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 (มาตรา 22) และ พ.ร.บ. คอมพิวเตอร์ฯ พร้อมลิงก์ต้นฉบับและตัวอย่างการนำไปใช้
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-800 group-hover:text-emerald-600">
+                                <span>เปิดอ่านบทเรียน</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- หน้าที่ 3: จริยธรรมดิจิทัล -->
+                        <a href="#digital-ethics" onclick="navigateTo('digital-ethics')" class="group rounded-2xl p-6 bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs font-bold transition-colors">หน้าที่ 3</span>
+                                    <i data-lucide="heart-handshake" class="w-5 h-5 text-navy-800 group-hover:text-emerald-600 transition-colors"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-2 group-hover:text-emerald-700 transition-colors">จริยธรรมดิจิทัล (Digital Ethics)</h3>
+                                <p class="font-sarabun text-sm text-slate-600 leading-relaxed">
+                                    วิเคราะห์ประเด็นจริยธรรมการโฆษณาเกินจริงและรีวิวปลอม ผลกระทบต่อผู้มีส่วนได้ส่วนเสีย และการเปรียบเทียบทางเลือก 2 ทาง
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-800 group-hover:text-emerald-600">
+                                <span>เปิดอ่านบทเรียน</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- หน้าที่ 4: ความปลอดภัยดิจิทัล -->
+                        <a href="#digital-security" onclick="navigateTo('digital-security')" class="group rounded-2xl p-6 bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs font-bold transition-colors">หน้าที่ 4</span>
+                                    <i data-lucide="lock" class="w-5 h-5 text-navy-800 group-hover:text-emerald-600 transition-colors"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-2 group-hover:text-emerald-700 transition-colors">ความปลอดภัยดิจิทัล (Digital Security)</h3>
+                                <p class="font-sarabun text-sm text-slate-600 leading-relaxed">
+                                    ความเสี่ยงจากเพจปลอมแอบอ้างและลิงก์ฟิชชิงในโฆษณา มาตรการป้องกัน และลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-800 group-hover:text-emerald-600">
+                                <span>เปิดอ่านบทเรียน</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- หน้าที่ 5: กรณีศึกษา -->
+                        <a href="#case-study" onclick="navigateTo('case-study')" class="group rounded-2xl p-6 bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs font-bold transition-colors">หน้าที่ 5</span>
+                                    <i data-lucide="folder-search" class="w-5 h-5 text-navy-800 group-hover:text-emerald-600 transition-colors"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-2 group-hover:text-emerald-700 transition-colors">กรณีศึกษา (Case Study)</h3>
+                                <p class="font-sarabun text-sm text-slate-600 leading-relaxed">
+                                    เหตุการณ์จำลองธุรกิจออนไลน์และการโฆษณาชวนเชื่อ วิเคราะห์ครบทั้ง 3 มิติ พร้อมจุดตัดสินใจและแนวทางรับมือ
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-800 group-hover:text-emerald-600">
+                                <span>ศึกษากรณีตัวอย่าง</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- หน้าที่ 6: แบบทดสอบ -->
+                        <a href="#quiz" onclick="navigateTo('quiz', 'post')" class="group rounded-2xl p-6 bg-white hover:bg-slate-50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 text-xs font-bold transition-colors">หน้าที่ 6 • หลังเรียนจบ</span>
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-navy-800 group-hover:text-emerald-600 transition-colors"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-2 group-hover:text-emerald-700 transition-colors">แบบทดสอบหลังเรียน (Post-Test)</h3>
+                                <p class="font-sarabun text-sm text-slate-600 leading-relaxed">
+                                    วัดความเข้าใจหลังศึกษาบทเรียนและกรณีศึกษาเสร็จสิ้น ครบทั้ง 3 มิติและคำถามสถานการณ์ พร้อมเทียบคะแนนกับก่อนเรียน
+                                </p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-navy-800 group-hover:text-emerald-600">
+                                <span>ทำแบบทดสอบหลังเรียน</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                        <!-- หน้าที่ 7: แหล่งอ้างอิงและผู้จัดทำ (ขยายเต็มความกว้างบนหน้าจอใหญ่เพื่อความสมดุล) -->
+                        <a href="#references" onclick="navigateTo('references')" class="sm:col-span-2 lg:col-span-3 group rounded-2xl p-6 bg-slate-50 hover:bg-emerald-50/50 border border-slate-200 hover:border-emerald-500 shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start sm:items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-navy-900 group-hover:text-emerald-600 shrink-0 shadow-xs">
+                                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-700 text-xs font-bold">หน้าที่ 7</span>
+                                        <h3 class="text-lg font-bold text-navy-900 group-hover:text-emerald-700 transition-colors">แหล่งอ้างอิงและผู้จัดทำ (References and Credits)</h3>
+                                    </div>
+                                    <p class="font-sarabun text-sm text-slate-600">
+                                        รวมแหล่งข้อมูลทางกฎหมาย หน่วยงานภาครัฐที่เชื่อถือได้ เครดิตสื่อประกอบ และข้อมูลผู้จัดทำโครงงานรายวิชา DBT467
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="inline-flex items-center gap-2 text-xs font-semibold text-navy-900 group-hover:text-emerald-700 shrink-0 self-end sm:self-center">
+                                <span>ดูแหล่งอ้างอิง</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================================
+             หน้าที่ 2 - 7: หน้าตัวอย่างโครงสร้างสำหรับเมนูอื่น ๆ (SUB-PAGE PREVIEWS)
+             รองรับการคลิกเปลี่ยนแท็บและ URL Hash เพื่อไม่ให้ลิงก์เสียและกลับมาหน้าแรกได้ตลอด
+             ========================================================================= -->
+        <div id="view-subpage" class="page-view hidden py-12 lg:py-20 bg-slate-50 min-h-[70vh]">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- แถบนำทางย่อย (Breadcrumb) -->
+                <div class="mb-6 flex items-center justify-between flex-wrap gap-3">
+                    <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-medium text-navy-900 hover:bg-slate-100 shadow-xs transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4 text-emerald-600"></i>
+                        กลับสู่หน้าแรก (Home)
+                    </button>
+                    <span id="subpage-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">
+                        โครงสร้างหน้าที่ 2 / 7
+                    </span>
+                </div>
+
+                <!-- กล่องแสดงเนื้อหาตัวอย่างของหน้าที่เลือก -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
+                    <div class="flex items-center gap-4 mb-6 pb-6 border-b border-slate-100">
+                        <div id="subpage-icon-box" class="w-14 h-14 rounded-2xl bg-navy-900 text-emerald-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="scale" class="w-7 h-7"></i>
+                        </div>
+                        <div>
+                            <span id="subpage-subtitle" class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Digital Law</span>
+                            <h1 id="subpage-title" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-0.5">กฎหมายดิจิทัล</h1>
+                        </div>
+                    </div>
+
+                    <div id="subpage-body" class="space-y-6 font-sarabun text-slate-700 text-base leading-relaxed">
+                        <!-- เนื้อหาจะถูกอัปเดตแบบไดนามิกด้วย JavaScript ตามแท็บที่เลือก -->
+                    </div>
+
+                    <!-- ปุ่มนำทางไปยังหน้าถัดไปในลำดับ -->
+                    <div class="mt-10 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button type="button" onclick="navigateTo('home')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium transition-colors">
+                            ดูภาพรวมทั้งหมดที่หน้าแรก
+                        </button>
+                        <button type="button" id="subpage-next-btn" onclick="navigateTo('digital-ethics')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition-colors">
+                            <span id="subpage-next-label">หน้าถัดไป: จริยธรรมดิจิทัล</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-400"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== ส่วนท้ายเว็บไซต์ (FOOTER) ==================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t border-navy-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <!-- ข้อมูลเว็บไซต์ -->
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">AdCheck <span class="text-emerald-400">Digital</span></span>
+                    </div>
+                    <p class="font-sarabun text-sm text-slate-400 leading-relaxed">
+                        คู่มือรู้ทันและสร้างสื่อโฆษณาอย่างโปร่งใสในธุรกิจออนไลน์ สื่อการเรียนรู้ดิจิทัลเพื่อส่งเสริมความเข้าใจด้านกฎหมาย จริยธรรม และความปลอดภัยของข้อมูลทางดิจิทัล
+                    </p>
+                    <div class="inline-block px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-emerald-300">
+                        รายวิชา DBT467 กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล
+                    </div>
+                </div>
+
+                <!-- เมนูลัด 7 หน้า -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider">เมนูนำทาง (7 หน้าหลัก)</h4>
+                    <ul class="grid grid-cols-2 gap-2 text-sm font-sarabun">
+                        <li><a href="#home" onclick="navigateTo('home')" class="hover:text-emerald-400 transition-colors">1. หน้าแรก</a></li>
+                        <li><a href="#digital-law" onclick="navigateTo('digital-law')" class="hover:text-emerald-400 transition-colors">2. กฎหมายดิจิทัล</a></li>
+                        <li><a href="#digital-ethics" onclick="navigateTo('digital-ethics')" class="hover:text-emerald-400 transition-colors">3. จริยธรรมดิจิทัล</a></li>
+                        <li><a href="#digital-security" onclick="navigateTo('digital-security')" class="hover:text-emerald-400 transition-colors">4. ความปลอดภัยดิจิทัล</a></li>
+                        <li><a href="#case-study" onclick="navigateTo('case-study')" class="hover:text-emerald-400 transition-colors">5. กรณีศึกษา</a></li>
+                        <li><a href="#quiz" onclick="navigateTo('quiz')" class="hover:text-emerald-400 transition-colors">6. แบบทดสอบ</a></li>
+                        <li class="col-span-2"><a href="#references" onclick="navigateTo('references')" class="hover:text-emerald-400 transition-colors">7. แหล่งอ้างอิงและผู้จัดทำ</a></li>
+                    </ul>
+                </div>
+
+                <!-- ช่องทางช่วยเหลือฉุกเฉิน -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider">สายด่วนแจ้งเหตุ / ร้องเรียน</h4>
+                    <ul class="space-y-2 text-sm font-sarabun text-slate-400">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                            <span>สายด่วน สคบ.: <strong class="text-white">1166</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                            <span>ตำรวจไซเบอร์ (AOC): <strong class="text-white">1441</strong></span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                            <span>สายด่วน อย.: <strong class="text-white">1556</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+                <p>© 2026 AdCheck Digital — โครงงานเว็บแอปพลิเคชันเผยแพร่ความรู้ รายวิชา DBT467</p>
+                <p>ออกแบบเพื่อการศึกษาและส่งเสริมความโปร่งใสในธุรกิจออนไลน์</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== สคริปต์การทำงานของระบบนำทางและ UI ==================== -->
+    <script>
+        // ข้อมูลโครงสร้างหน้าตัวอย่างสำหรับหน้าที่ 2 - 7 (ตามเกณฑ์ใบงาน DBT467)
+        const subpageData = {
+            'digital-law': {
+                badge: 'โครงสร้างหน้าที่ 2 / 7 • บทเรียนหลัก',
+                subtitle: 'Digital Law',
+                title: 'กฎหมายดิจิทัล (Digital Law)',
+                icon: 'scale',
+                nextRoute: 'digital-ethics',
+                nextLabel: 'หน้าถัดไป: 3. จริยธรรมดิจิทัล',
+                content: `
+                    <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-navy-900">
+                        <h3 class="font-sans font-bold text-lg text-emerald-900 mb-2">สรุปกฎหมายไทยที่เกี่ยวข้องกับการโฆษณาออนไลน์</h3>
+                        <p>การโฆษณาสินค้าและบริการในธุรกิจออนไลน์อยู่ภายใต้การกำกับดูแลของกฎหมายสำคัญ 2 ฉบับหลัก เพื่อป้องกันการใช้ข้อความอันเป็นเท็จและเกินจริง:</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded">ฉบับที่ 1</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 (มาตรา 22)</h4>
+                            <p class="font-sarabun text-sm text-slate-600 mt-2">
+                                ห้ามใช้ข้อความที่เป็นการไม่เป็นธรรมต่อผู้บริโภค หรือข้อความที่อาจก่อให้เกิดผลเสียต่อสังคม เช่น ข้อความอันเป็นเท็จหรือเกินความจริง และข้อความที่ก่อให้เกิดความเข้าใจผิดในสาระสำคัญเกี่ยวกับสินค้าหรือบริการ
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <span class="text-xs font-bold text-navy-800 bg-slate-200 px-2.5 py-1 rounded">ฉบับที่ 2</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-2">พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ฯ (มาตรา 14(1))</h4>
+                            <p class="font-sarabun text-sm text-slate-600 mt-2">
+                                การนำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลปลอมหรือข้อมูลอันเป็นเท็จ โดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน ถือเป็นความผิดทางอาญา (ครอบคลุมการสร้างเพจปลอมแอบอ้างและรีวิวปลอมหลอกลวง)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-100 text-sm text-slate-600">
+                        <strong>หมายเหตุโครงสร้างใบงาน:</strong> ในหน้านี้สามารถใส่ลิงก์ไปยังเว็บไซต์สำนักงานคณะกรรมการกฤษฎีกา (ต้นฉบับกฎหมาย) และตัวอย่างการปรับแก้คำโฆษณาให้ถูกกฎหมายได้อย่างครบถ้วน
+                    </div>
+                `
+            },
+            'digital-ethics': {
+                badge: 'โครงสร้างหน้าที่ 3 / 7 • บทเรียนหลัก',
+                subtitle: 'Digital Ethics',
+                title: 'จริยธรรมดิจิทัล (Digital Ethics)',
+                icon: 'heart-handshake',
+                nextRoute: 'digital-security',
+                nextLabel: 'หน้าถัดไป: 4. ความปลอดภัยดิจิทัล',
+                content: `
+                    <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 text-navy-900">
+                        <h3 class="font-sans font-bold text-lg text-navy-900 mb-2">ประเด็นจริยธรรม: การใช้รีวิวปลอม (Fake Reviews) และโฆษณาชวนเชื่อ</h3>
+                        <p>แม้บางข้อความอาจหลบเลี่ยงช่องโหว่ทางกฎหมายได้ แต่การบิดเบือนความจริงเพื่อเร่งยอดขายถือเป็นการละเมิดความไว้วางใจและจริยธรรมทางธุรกิจดิจิทัล</p>
+                    </div>
+                    <div class="space-y-3">
+                        <h4 class="font-sans font-bold text-navy-900 text-base">ผู้ได้รับผลกระทบ (Stakeholders)</h4>
+                        <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+                            <li><strong>ผู้บริโภค:</strong> สูญเสียเงินทุน เสียโอกาส และอาจได้รับอันตรายต่อสุขภาพหากเป็นสินค้ากลุ่มอาหารเสริม/เครื่องสำอาง</li>
+                            <li><strong>คู่แข่งที่สุจริต:</strong> เสียเปรียบทางการแข่งขันในตลาดออนไลน์ที่เต็มไปด้วยการโฆษณาเกินจริง</li>
+                            <li><strong>ความเชื่อมั่นของระบบ E-Commerce:</strong> ทำให้ผู้ซื้อเกิดความระแวงและลดความเชื่อมั่นต่อตลาดออนไลน์โดยรวม</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-100 text-sm text-slate-600">
+                        <strong>หมายเหตุโครงสร้างใบงาน:</strong> ในหน้านี้จะแสดงตารางเปรียบเทียบทางเลือก 2 ทาง (เช่น การใช้รีวิวหน้าม้าเพื่อยอดขายระยะสั้น vs การใช้รีวิวจากผู้ใช้จริงและเปิดเผยการสนับสนุน) พร้อมเหตุผลประกอบข้อเสนอ
+                    </div>
+                `
+            },
+            'digital-security': {
+                badge: 'โครงสร้างหน้าที่ 4 / 7 • บทเรียนหลัก',
+                subtitle: 'Digital Security',
+                title: 'ความปลอดภัยดิจิทัล (Digital Security)',
+                icon: 'lock',
+                nextRoute: 'case-study',
+                nextLabel: 'หน้าถัดไป: 5. กรณีศึกษา',
+                content: `
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 text-navy-900">
+                        <h3 class="font-sans font-bold text-lg text-amber-900 mb-2">ความเสี่ยงด้านความปลอดภัยจากโฆษณาหลอกลวง</h3>
+                        <p>มิจฉาชีพมักซื้อโฆษณา (Sponsored Ads) เพื่อปลอมแปลงเป็นร้านค้าชื่อดัง หรือฝังลิงก์อันตรายเพื่อขโมยข้อมูลส่วนบุคคลและข้อมูลทางการเงิน</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans">
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                            <h4 class="font-bold text-rose-700 text-base">ความเสี่ยงที่ 1: เพจปลอมแอบอ้าง (Brand Impersonation)</h4>
+                            <p class="font-sarabun text-sm text-slate-600 mt-2">
+                                <strong>มาตรการป้องกัน:</strong> ตรวจสอบความโปร่งใสของเพจ (Page Transparency) ดูประวัติการเปลี่ยนชื่อ ประเทศผู้ดูแล และเครื่องหมายยืนยันตัวตน (Verified Badge) ก่อนโอนเงิน
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-white">
+                            <h4 class="font-bold text-rose-700 text-base">ความเสี่ยงที่ 2: ลิงก์ฟิชชิงในโฆษณา (Malicious Ad Links)</h4>
+                            <p class="font-sarabun text-sm text-slate-600 mt-2">
+                                <strong>มาตรการป้องกัน:</strong> ตรวจสอบชื่อโดเมน (URL) อย่างละเอียด ไม่กรอกรหัสผ่านหรือเลขบัตรเครดิตผ่านลิงก์ที่ส่งต่อในแชท และเปิดใช้ระบบยืนยันตัวตนสองชั้น (2FA)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-100 text-sm text-slate-600">
+                        <strong>ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ:</strong> 1. หยุดการติดต่อและไม่โอนเงินเพิ่ม → 2. บันทึกภาพหน้าจอ URL โฆษณา แชท และสลิป → 3. โทรแจ้งธนาคารเจ้าของบัญชีเพื่อระงับเหตุ (AOC 1441) → 4. แจ้งความออนไลน์และรายงานเพจปลอม
+                    </div>
+                `
+            },
+            'case-study': {
+                badge: 'โครงสร้างหน้าที่ 5 / 7 • วิเคราะห์สถานการณ์',
+                subtitle: 'Case Study',
+                title: 'กรณีศึกษา (Case Study)',
+                icon: 'folder-search',
+                nextRoute: 'quiz',
+                nextMode: 'post',
+                nextLabel: 'จบเนื้อหาบทเรียน → ทำแบบทดสอบหลังเรียน (Post-Test)',
+                content: `
+                    <div class="p-5 rounded-2xl bg-navy-900 text-white">
+                        <span class="text-xs font-semibold text-emerald-400 uppercase">เหตุการณ์จำลอง</span>
+                        <h3 class="font-sans font-bold text-xl mt-1">กรณีร้าน "AuraGlow Official" กับแคมเปญโฆษณาโปรโมชันเกินจริงและเพจปลอมแอบอ้าง</h3>
+                        <p class="font-sarabun text-slate-300 text-sm mt-2 leading-relaxed">
+                            เจ้าของแบรนด์สกินแคร์ออนไลน์ต้องการเร่งยอดขายช่วงเทศกาล ทีมการตลาดจึงเสนอให้ยิงโฆษณาข้อความว่า "เห็นผลใน 3 วัน ปลอดภัยไร้สารเคมี 100%" พร้อมจ้างอินฟลูเอนเซอร์รีวิวโดยไม่ระบุว่าเป็นโฆษณา ขณะเดียวกันมีมิจฉาชีพสร้างเพจปลอมชื่อเดียวกันยิงแอดตัดราคาหลอกให้ลูกค้าโอนเงินเข้าบัญชีม้า
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-100 text-sm text-slate-600">
+                        <strong>หมายเหตุโครงสร้างใบงาน:</strong> ในหน้านี้จะแสดงรายละเอียดบริบท ผู้เกี่ยวข้อง จุดตัดสินใจ (Decision Point) และการวิเคราะห์ครบทั้ง 3 มิติ (กฎหมาย จริยธรรม ความปลอดภัย) พร้อมข้อเสนอแนะวิธีรับมืออย่างเป็นระบบ
+                    </div>
+                    <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-700 uppercase">ขั้นตอนสุดท้ายของการเรียนรู้</span>
+                            <h4 class="font-bold text-navy-900 text-base mt-0.5">ศึกษาบทเรียนและกรณีศึกษาครบถ้วนแล้วใช่ไหม?</h4>
+                            <p class="font-sarabun text-sm text-slate-600">ทำแบบทดสอบหลังเรียน (Post-Test) เพื่อประเมินผลและเปรียบเทียบคะแนนกับก่อนเรียน</p>
+                        </div>
+                        <button type="button" onclick="navigateTo('quiz', 'post')" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 shrink-0 transition-colors">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                            ทำแบบทดสอบหลังเรียน (Post-Test)
+                        </button>
+                    </div>
+                `
+            },
+            'quiz': {
+                badge: 'โครงสร้างหน้าที่ 6 / 7 • ประเมินความเข้าใจก่อนและหลังเรียน',
+                subtitle: 'Interactive Pre-Test & Post-Test',
+                title: 'แบบทดสอบวัดความเข้าใจ (Quiz)',
+                icon: 'help-circle',
+                nextRoute: 'references',
+                nextLabel: 'หน้าถัดไป: 7. แหล่งอ้างอิงและผู้จัดทำ',
+                content: `<div id="quiz-interactive-root"></div>`
+            },
+            'references': {
+                badge: 'โครงสร้างหน้าที่ 7 / 7 • แหล่งข้อมูลอ้างอิง',
+                subtitle: 'References and Credits',
+                title: 'แหล่งอ้างอิงและผู้จัดทำ',
+                icon: 'book-open',
+                nextRoute: 'home',
+                nextLabel: 'กลับสู่หน้าแรก: 1. หน้าแรก (Home)',
+                content: `
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                            <h3 class="font-sans font-bold text-lg text-navy-900 mb-3">แหล่งอ้างอิงทางกฎหมายและหน่วยงานทางการ</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700">
+                                <li><strong>สำนักงานคณะกรรมการคุ้มครองผู้บริโภค (สคบ.):</strong> พระราชบัญญัติคุ้มครองผู้บริโภค พ.ศ. 2522 และที่แก้ไขเพิ่มเติม (หมวดการคุ้มครองผู้บริโภคในด้านการโฆษณา มาตรา 22) — <a href="https://www.ocpb.go.th" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-800">www.ocpb.go.th</a></li>
+                                <li><strong>สำนักงานคณะกรรมการกฤษฎีกา:</strong> พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 และที่แก้ไขเพิ่มเติม (ฉบับที่ 2) พ.ศ. 2560 — <a href="https://www.krisdika.go.th" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-800">www.krisdika.go.th</a></li>
+                                <li><strong>สำนักงานคณะกรรมการอาหารและยา (อย.):</strong> คู่มือหลักเกณฑ์การโฆษณาผลิตภัณฑ์สุขภาพและเครื่องสำอางอย่างถูกต้องตามกฎหมาย — <a href="https://www.fda.moph.go.th" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-800">www.fda.moph.go.th</a></li>
+                                <li><strong>ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC 1441):</strong> แนวทางการแจ้งเหตุและระงับความเสียหายจากมิจฉาชีพออนไลน์ — <a href="https://www.thaipoliceonline.go.th" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline hover:text-emerald-800">www.thaipoliceonline.go.th</a></li>
+                            </ul>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                            <h3 class="font-sans font-bold text-lg text-navy-900 mb-2">เครดิตสื่อและข้อมูลผู้จัดทำโครงงาน</h3>
+                            <p class="text-sm text-slate-700 mb-2">
+                                <strong>ผู้จัดทำ:</strong> 681202322 ว่าที่ร้อยตรีหญิงพรธิตา บำรุงเอื้อ<br>
+                                <strong>โครงการ:</strong> AdCheck Digital — คู่มือรู้ทันและสร้างสื่อโฆษณาอย่างโปร่งใสในธุรกิจออนไลน์<br>
+                                <strong>รายวิชา:</strong> DBT467 กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล
+                            </p>
+                            <p class="text-xs text-slate-600">
+                                <strong>เครดิตเครื่องมือและไอคอน:</strong> ออกแบบส่วนติดต่อผู้ใช้ด้วย Tailwind CSS, ชุดไอคอนจาก Lucide Icons และแบบอักษร Prompt & Sarabun จาก Google Fonts
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // ฐานข้อมูลชุดข้อสอบ Pre-Test และ Post-Test (ชุดละ 6 ข้อ ครบ 3 มิติ + คำถามจากสถานการณ์จำลอง)
+        const quizBank = {
+            pre: {
+                id: 'pre',
+                title: 'แบบทดสอบก่อนเรียน (Pre-Test)',
+                shortTitle: 'ก่อนเรียน (Pre-Test)',
+                subtitle: 'ประเมินความรู้พื้นฐานเกี่ยวกับกฎหมาย จริยธรรม และความปลอดภัยของข้อความโฆษณาในธุรกิจออนไลน์ก่อนเข้าสู่บทเรียน',
+                badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
+                questions: [
+                    {
+                        id: 'pre-1',
+                        dimension: 'กฎหมายดิจิทัล (Digital Law)',
+                        dimensionKey: 'law',
+                        isScenario: false,
+                        question: 'ข้อใดต่อไปนี้เข้าข่ายการใช้ข้อความโฆษณาอันเป็นเท็จหรือเกินความจริงตาม พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 มาตรา 22?',
+                        options: [
+                            'ก. ระบุเลขที่ใบรับจดแจ้ง อย. และส่วนประกอบสำคัญบนภาพโฆษณาอย่างชัดเจน',
+                            'ข. ใช้ข้อความว่า "รับประกันสิวหายขาด 100% ใน 1 คืนสำหรับทุกคน" โดยไม่มีหลักฐานทางวิทยาศาสตร์รองรับ',
+                            'ค. ระบุเงื่อนไขท้ายภาพว่า "ผลลัพธ์ขึ้นอยู่กับสภาพผิวของแต่ละบุคคล"',
+                            'ง. แจ้งระยะเวลาโปรโมชันลดราคาและเงื่อนไขการคืนสินค้าอย่างตรงไปตรงมา'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> ตาม พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 มาตรา 22 ห้ามใช้ข้อความที่เป็นเท็จหรือเกินความจริงที่อาจก่อให้เกิดความเข้าใจผิดในสาระสำคัญเกี่ยวกับสินค้า คำว่า "หายขาด 100% ใน 1 คืนสำหรับทุกคน" เป็นการโอ้อวดสรรพคุณเกินจริง <br><span class="text-slate-600 text-xs">• ตัวเลือก ก., ค. และ ง. เป็นแนวปฏิบัติการสื่อสารการตลาดที่ถูกต้องและโปร่งใสตามกฎหมาย</span>'
+                    },
+                    {
+                        id: 'pre-2',
+                        dimension: 'กฎหมายดิจิทัล (Digital Law)',
+                        dimensionKey: 'law',
+                        isScenario: false,
+                        question: 'การจงใจสร้างเพจปลอมและนำเข้าข้อมูลเท็จหลอกขายสินค้าออนไลน์จนเกิดความเสียหายแก่ประชาชนทั่วไป มีความผิดตามกฎหมายฉบับใดเป็นหลัก?',
+                        options: [
+                            'ก. พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 และที่แก้ไขเพิ่มเติม มาตรา 14(1)',
+                            'ข. พ.ร.บ. ลิขสิทธิ์ พ.ศ. 2537 มาตรา 15',
+                            'ค. พ.ร.บ. การแข่งขันทางการค้า พ.ศ. 2560 มาตรา 50',
+                            'ง. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA) มาตรา 19'
+                        ],
+                        correctIndex: 0,
+                        explanation: '<strong>ตัวเลือก ก. ถูกต้อง:</strong> พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 14(1) กำหนดความผิดฐานนำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลคอมพิวเตอร์ที่บิดเบือนหรือปลอม ไม่ว่าทั้งหมดหรือบางส่วน หรือข้อมูลคอมพิวเตอร์อันเป็นเท็จ โดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน <br><span class="text-slate-600 text-xs">• ตัวเลือก ข. เกี่ยวกับทรัพย์สินทางปัญญา, ค. เกี่ยวกับการผูกขาดทางการค้า และ ง. เกี่ยวกับการเก็บรวบรวมใช้ข้อมูลส่วนบุคคล</span>'
+                    },
+                    {
+                        id: 'pre-3',
+                        dimension: 'จริยธรรมดิจิทัล (Digital Ethics)',
+                        dimensionKey: 'ethics',
+                        isScenario: false,
+                        question: 'พฤติกรรม "Astroturfing" หรือการจ้างหน้าม้าเขียนรีวิวอวยสินค้าตนเองโดยแสร้งทำเป็นผู้บริโภคทั่วไป ขัดต่อหลักจริยธรรมดิจิทัลในข้อใดมากที่สุด?',
+                        options: [
+                            'ก. การรักษาความลับทางการค้าขององค์กร',
+                            'ข. ความซื่อสัตย์และความโปร่งใสในการสื่อสารการตลาด (Transparency & Honesty)',
+                            'ค. การเข้ารหัสข้อมูลเพื่อป้องกันการดักจับข้อมูล',
+                            'ง. การสงวนสิทธิ์ในเครื่องหมายการค้าของบริษัท'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การสร้างรีวิวปลอม (Fake Reviews/Astroturfing) เป็นการบิดเบือนข้อเท็จจริงเพื่อชักจูงการตัดสินใจซื้อของผู้บริโภค ขัดต่อหลักความซื่อสัตย์และความโปร่งใสทางจริยธรรมดิจิทัลโดยตรง <br><span class="text-slate-600 text-xs">• ตัวเลือก ก., ค. และ ง. เป็นเรื่องการจัดการทรัพย์สินทางปัญญาและความมั่นคงปลอดภัยทางเทคนิค ไม่ใช่ประเด็นจริยธรรมด้านการรีวิว</span>'
+                    },
+                    {
+                        id: 'pre-4',
+                        dimension: 'ความปลอดภัยดิจิทัล (Digital Security)',
+                        dimensionKey: 'security',
+                        isScenario: false,
+                        question: 'ข้อใดคือวิธีตรวจสอบเบื้องต้นที่ช่วยลดความเสี่ยงจากการถูก "เพจปลอมแอบอ้างชื่อแบรนด์ (Brand Impersonation)" หลอกให้โอนเงินได้ดียิ่งขึ้น?',
+                        options: [
+                            'ก. ดูจากจำนวนยอดกดถูกใจ (Likes) และยอดแชร์โพสต์โฆษณาเพียงอย่างเดียว',
+                            'ข. รีบโอนเงินทันทีเมื่อเห็นข้อความว่า "โปรโมชันจำกัดเวลา 10 นาทีสุดท้าย"',
+                            'ค. ตรวจสอบเมนู "ความโปร่งใสของเพจ (Page Transparency)" ประวัติการเปลี่ยนชื่อ และชื่อบัญชีผู้รับโอน',
+                            'ง. กดลิงก์ที่ส่งมาทางกล่องข้อความเพื่อกรอกรหัส OTP ยืนยันรับส่วนลดพิเศษ'
+                        ],
+                        correctIndex: 2,
+                        explanation: '<strong>ตัวเลือก ค. ถูกต้อง:</strong> เมนูความโปร่งใสของเพจ (Page Transparency) ช่วยให้เห็นวันที่สร้างเพจ ประวัติการเปลี่ยนชื่อ และประเทศที่จัดการเพจ รวมถึงการเช็กชื่อบัญชีผู้รับโอน (ต้องเป็นชื่อบริษัทหรือเจ้าของแบรนด์ที่ตรงกัน) <br><span class="text-slate-600 text-xs">• ตัวเลือก ก. ยอดไลก์สามารถซื้อได้, ข. เป็นกลลวงเร่งรัดให้ตัดสินใจพลาด และ ง. เสี่ยงถูกขโมยบัญชี/ดูดเงิน</span>'
+                    },
+                    {
+                        id: 'pre-5',
+                        dimension: 'ความปลอดภัยดิจิทัล (Digital Security)',
+                        dimensionKey: 'security',
+                        isScenario: false,
+                        question: 'หากผู้บริโภคเผลอโอนเงินให้กับร้านค้าออนไลน์ปลอมที่โฆษณาหลอกลวงแล้ว ขั้นตอนแรกสุดที่ควรทำเพื่อระงับความเสียหายคือข้อใด?',
+                        options: [
+                            'ก. ลบประวัติการแชทและสลิปโอนเงินทั้งหมดออกจากโทรศัพท์เพื่อความปลอดภัย',
+                            'ข. รวบรวมหลักฐาน (สลิป, URL เพจ, แชท) และรีบติดต่อธนาคารเจ้าของบัญชีหรือสายด่วน AOC 1441 ทันที',
+                            'ค. โพสต์ประจานเลขบัตรประชาชนของคู่กรณีลงในกลุ่มสาธารณะทันที',
+                            'ง. รอให้ครบ 7 วันเผื่อร้านค้าจะจัดส่งสินค้ามาให้ในภายหลัง'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การรีบติดต่อธนาคารหรือศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC 1441) พร้อมหลักฐานทันที จะช่วยอายัดบัญชีม้าได้ทันท่วงที <br><span class="text-slate-600 text-xs">• ตัวเลือก ก. เป็นการทำลายหลักฐานสำคัญ, ค. อาจเสี่ยงผิดกฎหมาย PDPA/หมิ่นประมาท และ ง. ทำให้มิจฉาชีพโอนเงินออกจนหมด</span>'
+                    },
+                    {
+                        id: 'pre-6',
+                        dimension: 'จริยธรรมดิจิทัล (Digital Ethics) & สถานการณ์',
+                        dimensionKey: 'ethics',
+                        isScenario: true,
+                        scenarioText: 'สถานการณ์จำลอง: "พลอย" เป็นอินฟลูเอนเซอร์สายบิวตี้ ได้รับการว่าจ้างจากแบรนด์อาหารเสริมให้รีวิวสินค้าโดยได้รับค่าตอบแทนเป็นเงินก้อนโต แบรนด์ขอให้พลอยพูดในคลิปว่า "ซื้อกินเองจริง ไม่ได้สปอนเซอร์ กินแล้วน้ำหนักลด 5 กิโลใน 1 สัปดาห์"',
+                        question: 'จากสถานการณ์ข้างต้น หากพลอยปฏิบัติตามคำขอของแบรนด์ จะเกิดปัญหาในมิติใดบ้าง?',
+                        options: [
+                            'ก. ผิดจริยธรรมด้านความโปร่งใส (ปกปิด Sponsored Content) และเสี่ยงผิดกฎหมายฐานโฆษณาสรรพคุณเกินจริง',
+                            'ข. ไม่มีความผิดใด ๆ เพราะเป็นเสรีภาพในการแสดงความคิดเห็นส่วนตัวบนโซเชียลมีเดีย',
+                            'ค. ผิดเฉพาะกฎหมายลิขสิทธิ์เพลงประกอบคลิปเท่านั้น',
+                            'ง. ถูกต้องตามหลักการตลาดสมัยใหม่ เพราะช่วยเพิ่มยอดขายให้ผู้ประกอบการ'
+                        ],
+                        correctIndex: 0,
+                        explanation: '<strong>ตัวเลือก ก. ถูกต้อง:</strong> ในเชิงจริยธรรม อินฟลูเอนเซอร์ต้องเปิดเผยเมื่อได้รับค่าตอบแทน (Disclosure) เพื่อไม่ให้ผู้ติดตามเข้าใจผิดว่าเป็นการรีวิวอิสระ และในเชิงกฎหมาย การอ้างว่าลดน้ำหนักได้ 5 กิโลกรัมใน 1 สัปดาห์เข้าข่ายโฆษณาโอ้อวดเกินจริงตาม พ.ร.บ. อาหาร และ พ.ร.บ. คุ้มครองผู้บริโภคฯ <br><span class="text-slate-600 text-xs">• ตัวเลือก ข., ค. และ ง. ไม่ถูกต้องเพราะละเลยความรับผิดชอบต่อผู้บริโภคและข้อกำหนดทางกฎหมาย</span>'
+                    }
+                ]
+            },
+            post: {
+                id: 'post',
+                title: 'แบบทดสอบหลังเรียน (Post-Test)',
+                shortTitle: 'หลังเรียน (Post-Test)',
+                subtitle: 'วัดระดับความเข้าใจและการประยุกต์ใช้ความรู้ครบทั้ง 3 มิติหลังศึกษาบทเรียนและกรณีศึกษา AdCheck Digital',
+                badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                questions: [
+                    {
+                        id: 'post-1',
+                        dimension: 'กฎหมายดิจิทัล (Digital Law)',
+                        dimensionKey: 'law',
+                        isScenario: false,
+                        question: 'หากเจ้าของร้านค้าออนไลน์ต้องการเขียนคำโฆษณาผลิตภัณฑ์บำรุงผิวให้ถูกต้องตาม พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 ควรเลือกใช้ข้อความใด?',
+                        options: [
+                            'ก. "สูตรลับระดับโลก การันตีขาวถาวร 100% หยุดใช้ไม่กลับมาดำแน่นอน"',
+                            'ข. "ช่วยบำรุงผิวให้ดูชุ่มชื้นและกระจ่างใสอย่างเป็นธรรมชาติ เมื่อใช้เป็นประจำอย่างต่อเนื่อง (ผลลัพธ์ขึ้นอยู่กับสภาพผิวแต่ละบุคคล)"',
+                            'ค. "ผ่านการรับรองจากแพทย์ผู้เชี่ยวชาญทุกสถาบันว่าดีที่สุดในประเทศ"',
+                            'ง. "รักษาฝ้า กระ จุดด่างดำให้หายขาดถาวรภายใน 3 วัน"'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> เป็นการสื่อสารสรรพคุณตามขอบเขตของเครื่องสำอาง (เพื่อความสะอาดและความสวยงาม ไม่ใช่การรักษาโรค) และระบุเงื่อนไขผลลัพธ์รายบุคคลอย่างชัดเจน ไม่ขัดต่อมาตรา 22 แห่ง พ.ร.บ. คุ้มครองผู้บริโภคฯ <br><span class="text-slate-600 text-xs">• ตัวเลือก ก., ค. และ ง. ใช้คำต้องห้าม เช่น "ถาวร 100%", "ดีที่สุด" และ "รักษาให้หายขาด" ซึ่งเป็นข้อความเกินจริง</span>'
+                    },
+                    {
+                        id: 'post-2',
+                        dimension: 'กฎหมายดิจิทัล (Digital Law)',
+                        dimensionKey: 'law',
+                        isScenario: true,
+                        scenarioText: 'สถานการณ์จำลอง: ร้านค้าออนไลน์แห่งหนึ่งจัดโปรโมชัน "ซื้อ 1 แถม 1 เฉพาะวันนี้" แต่เมื่อลูกค้าสั่งซื้อและโอนเงินแล้ว ร้านกลับแจ้งว่าของแถมหมดตั้งแต่เมื่อวาน และไม่ยอมคืนเงินโดยอ้างว่าเขียนตัวหนังสือเล็ก ๆ ไว้ในคอมเมนต์ว่า "เงื่อนไขเป็นไปตามที่บริษัทกำหนด"',
+                        question: 'การกระทำของร้านค้าในสถานการณ์นี้เข้าข่ายความผิดตามหลักกฎหมายคุ้มครองผู้บริโภคอย่างไร?',
+                        options: [
+                            'ก. ไม่มีความผิด เพราะร้านค้าได้พิมพ์เงื่อนไขไว้ในช่องคอมเมนต์แล้ว',
+                            'ข. เข้าข่ายโฆษณาโดยใช้ข้อความที่ก่อให้เกิดความเข้าใจผิดในสาระสำคัญเกี่ยวกับเงื่อนไขการขายและของแถม',
+                            'ค. ผิดเฉพาะกฎหมายจราจรทางบกเท่านั้น',
+                            'ง. ผู้บริโภคต้องรับผิดชอบเองเพราะไม่อ่านคอมเมนต์ทั้งหมดก่อนซื้อ'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การปกปิดเงื่อนไขสำคัญหรือเจตนาโฆษณาจูงใจให้ซื้อด้วยของแถมที่ไม่มีอยู่จริง ถือเป็นการใช้ข้อความที่ก่อให้เกิดความเข้าใจผิดในสาระสำคัญเกี่ยวกับสินค้าและบริการตาม พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 มาตรา 22 <br><span class="text-slate-600 text-xs">• ตัวเลือก ก. และ ง. ไม่สามารถนำมาอ้างเพื่อเอาเปรียบผู้บริโภคได้ และ ค. ไม่เกี่ยวข้อง</span>'
+                    },
+                    {
+                        id: 'post-3',
+                        dimension: 'จริยธรรมดิจิทัล (Digital Ethics)',
+                        dimensionKey: 'ethics',
+                        isScenario: false,
+                        question: 'เมื่อเปรียบเทียบทางเลือกทางจริยธรรมในการทำตลาดออนไลน์ระหว่าง "การยิงแอดโฆษณาเกินจริงเพื่อยอดขายเร็ว" กับ "การโฆษณาตามจริงพร้อมหลักฐานทดสอบ" ข้อใดคือเหตุผลสำคัญที่สนับสนุนทางเลือกที่สอง?',
+                        options: [
+                            'ก. ช่วยลดต้นทุนค่าผลิตสินค้าให้ต่ำลงในทันที',
+                            'ข. สร้างความไว้วางใจระยะยาว (Brand Trust) ลดอัตราการคืนสินค้า และป้องกันความเสี่ยงถูกดำเนินคดีหรือปิดเพจ',
+                            'ค. ทำให้คู่แข่งไม่สามารถลอกเลียนแบบสินค้าได้ตลอดไป',
+                            'ง. ทำให้ไม่ต้องเสียภาษีมูลค่าเพิ่มจากการขายสินค้าออนไลน์'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การดำเนินธุรกิจอย่างมีจริยธรรมและโปร่งใสช่วยสร้างความเชื่อมั่นระยะยาว (Customer Loyalty) ลดปัญหาการร้องเรียน และทำให้แบรนด์เติบโตอย่างยั่งยืน <br><span class="text-slate-600 text-xs">• ตัวเลือก ก., ค. และ ง. ไม่ใช่ผลลัพธ์ที่เกิดจากการสื่อสารโฆษณาอย่างโปร่งใส</span>'
+                    },
+                    {
+                        id: 'post-4',
+                        dimension: 'จริยธรรมดิจิทัล (Digital Ethics)',
+                        dimensionKey: 'ethics',
+                        isScenario: false,
+                        question: 'ข้อใดคือแนวปฏิบัติที่เหมาะสมที่สุดสำหรับเจ้าของร้านค้าออนไลน์เมื่อได้รับรีวิวเชิงลบ (Negative Review) จากลูกค้าที่ซื้อสินค้าไปใช้งานจริง?',
+                        options: [
+                            'ก. ลบคอมเมนต์ของลูกค้าทิ้งทันทีและบล็อกบัญชีของลูกค้า',
+                            'ข. จ้างหน้าม้าเข้ามารุมต่อว่าลูกค้าและปั่นรีวิว 5 ดาวกลบคอมเมนต์นั้น',
+                            'ค. รับฟังข้อเสนอแนะอย่างสุภาพ ตรวจสอบข้อเท็จจริง และติดต่อแก้ไขปัญหาให้ลูกค้าอย่างโปร่งใส',
+                            'ง. นำชื่อและที่อยู่ของลูกค้ามาโพสต์ประจานหน้าเพจเพื่อข่มขู่'
+                        ],
+                        correctIndex: 2,
+                        explanation: '<strong>ตัวเลือก ค. ถูกต้อง:</strong> การรับฟังและแก้ไขปัญหาอย่างมืออาชีพแสดงถึงความรับผิดชอบต่อผู้บริโภค (Consumer Responsibility) และสร้างความน่าเชื่อถือให้ลูกค้าคนอื่นที่เข้ามาอ่านรีวิว <br><span class="text-slate-600 text-xs">• ตัวเลือก ก. และ ข. เป็นการบิดเบือนข้อมูลรีวิว ส่วน ง. ละเมิดสิทธิส่วนบุคคลและผิดกฎหมาย PDPA</span>'
+                    },
+                    {
+                        id: 'post-5',
+                        dimension: 'ความปลอดภัยดิจิทัล (Digital Security)',
+                        dimensionKey: 'security',
+                        isScenario: true,
+                        scenarioText: 'สถานการณ์จำลอง: คุณเป็นเจ้าของแบรนด์เสื้อผ้าออนไลน์ พบว่ามีมิจฉาชีพนำโลโก้และรูปภาพสินค้าของคุณไปสร้างเพจปลอม พร้อมยิงโฆษณา (Sponsored) ลดราคา 70% และส่งลิงก์ให้ลูกค้ากรอกข้อมูลบัตรเครดิตเพื่อชำระเงิน',
+                        question: 'ในฐานะเจ้าของแบรนด์ คุณควรเรียงลำดับมาตรการรับมือความปลอดภัยดิจิทัลอย่างไรจึงจะเหมาะสมที่สุด?',
+                        options: [
+                            'ก. ปิดเพจจริงของตนเองชั่วคราวเพื่อหนีปัญหา แล้วรอให้มิจฉาชีพเลิกทำไปเอง',
+                            'ข. เก็บหลักฐาน URL เพจปลอมและโฆษณา → ประกาศเตือนลูกค้าผ่านช่องทางทางการ → กดรายงาน (Report) เพจปลอม → แจ้งความดำเนินคดี',
+                            'ค. ทักแชทไปโอนเงินให้เพจปลอมเพื่อขอดูเลขบัญชี แล้วนำมาโพสต์ขายต่อ',
+                            'ง. เปลี่ยนชื่อแบรนด์ใหม่ทั้งหมดทันทีโดยไม่แจ้งลูกค้า'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การบันทึกหลักฐานดิจิทัล (URL, ภาพหน้าจอ) ก่อนที่เพจปลอมจะปิดตัว ควบคู่กับการประกาศเตือนลูกค้าอย่างเร่งด่วน รายงานแพลตฟอร์ม และแจ้งความ เป็นลำดับขั้นตอนมาตรฐานในการรับมือเหตุละเมิดความปลอดภัยและแอบอ้างแบรนด์ <br><span class="text-slate-600 text-xs">• ตัวเลือก ก., ค. และ ง. ไม่ช่วยหยุดยั้งความเสียหายที่เกิดกับลูกค้าและชื่อเสียงของแบรนด์</span>'
+                    },
+                    {
+                        id: 'post-6',
+                        dimension: 'ความปลอดภัยดิจิทัล (Digital Security)',
+                        dimensionKey: 'security',
+                        isScenario: false,
+                        question: 'มาตรการป้องกันเชิงเทคนิคข้อใดช่วยปกป้องบัญชีเพจร้านค้าออนไลน์จากการถูกแฮกเกอร์ยึดเพจไปใช้ยิงโฆษณาหลอกลวงผู้อื่นได้ดีที่สุด?',
+                        options: [
+                            'ก. ใช้รหัสผ่านเดียวกันทุกแพลตฟอร์มเพื่อให้แอดมินทุกคนจำได้ง่าย',
+                            'ข. เปิดใช้งานการยืนยันตัวตนสองชั้น (Two-Factor Authentication: 2FA) และกำหนดสิทธิ์แอดมินเท่าที่จำเป็น',
+                            'ค. คลิกตรวจสอบลิงก์แจ้งเตือน "เพจของคุณละเมิดลิขสิทธิ์" ที่ส่งมาทางแชททันที',
+                            'ง. บันทึกรหัสผ่านเพจไว้ในโพสต์สาธารณะแบบตั้งค่าเห็นเฉพาะเพื่อน'
+                        ],
+                        correctIndex: 1,
+                        explanation: '<strong>ตัวเลือก ข. ถูกต้อง:</strong> การเปิดใช้ 2FA และหลักการให้สิทธิ์น้อยที่สุด (Least Privilege) เป็นมาตรการสำคัญในการป้องกันการเข้าถึงบัญชีโดยไม่ได้รับอนุญาต <br><span class="text-slate-600 text-xs">• ตัวเลือก ก. และ ง. เสี่ยงต่อการรั่วไหลของรหัสผ่าน ส่วน ค. เป็นกลลวง Phishing ที่พบบ่อยที่สุดในการยึดเพจร้านค้า</span>'
+                    }
+                ]
+            }
+        };
+
+        // สถานะของระบบแบบทดสอบ (เก็บคะแนน Pre-Test, Post-Test และแท็บปัจจุบัน)
+        const quizState = {
+            activeType: 'pre', // 'pre' หรือ 'post'
+            answers: {
+                pre: {},
+                post: {}
+            },
+            submitted: {
+                pre: false,
+                post: false
+            },
+            scores: {
+                pre: null,
+                post: null
+            }
+        };
+
+        // ฟังก์ชันเรนเดอร์หน้าแบบทดสอบ (Pre-Test & Post-Test)
+        function renderQuizSection() {
+            const root = document.getElementById('quiz-interactive-root');
+            if (!root) return;
+
+            const currentQuiz = quizBank[quizState.activeType];
+            const isSubmitted = quizState.submitted[quizState.activeType];
+            const userAnswers = quizState.answers[quizState.activeType];
+            const answeredCount = Object.keys(userAnswers).length;
+            const totalQuestions = currentQuiz.questions.length;
+
+            // สร้างแถบเปรียบเทียบคะแนน Pre-Test vs Post-Test
+            const preScore = quizState.scores.pre;
+            const postScore = quizState.scores.post;
+            let comparisonHtml = '';
+
+            if (preScore !== null || postScore !== null) {
+                const prePercent = preScore !== null ? Math.round((preScore.total / 6) * 100) : null;
+                const postPercent = postScore !== null ? Math.round((postScore.total / 6) * 100) : null;
+                let diffBadge = '';
+
+                if (preScore !== null && postScore !== null) {
+                    const diff = postScore.total - preScore.total;
+                    if (diff > 0) {
+                        diffBadge = `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold flex items-center gap-1"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> คะแนนเพิ่มขึ้น +${diff} คะแนน (+${postPercent - prePercent}%)</span>`;
+                    } else if (diff === 0) {
+                        diffBadge = `<span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold">รักษาระดับคะแนนได้คงที่ (${postPercent}%)</span>`;
+                    } else {
+                        diffBadge = `<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">แนะนำทบทวนบทเรียนเพิ่มเติมและลองทำ Post-Test อีกครั้ง</span>`;
+                    }
+                }
+
+                comparisonHtml = `
+                    <div class="mb-6 p-5 rounded-2xl bg-navy-900 text-white border border-navy-800 shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-400"></i>
+                                <h3 class="font-sans font-bold text-base">สรุปความก้าวหน้าการเรียนรู้ (Pre-Test vs Post-Test)</h3>
+                            </div>
+                            ${diffBadge}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
+                            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                                <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                                    <span>คะแนนก่อนเรียน (Pre-Test)</span>
+                                    <span class="font-bold text-sky-300">${preScore !== null ? `${preScore.total}/6 คะแนน (${prePercent}%)` : 'ยังไม่ได้ทำ'}</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-sky-400 rounded-full transition-all duration-500" style="width: ${prePercent !== null ? prePercent : 0}%"></div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                                <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                                    <span>คะแนนหลังเรียน (Post-Test)</span>
+                                    <span class="font-bold text-emerald-400">${postScore !== null ? `${postScore.total}/6 คะแนน (${postPercent}%)` : 'ยังไม่ได้ทำ'}</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: ${postPercent !== null ? postPercent : 0}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // ส่วนแถบเลือกสลับ Pre-Test และ Post-Test
+            const switcherHtml = `
+                <div class="mb-6 bg-slate-100 p-1.5 rounded-2xl grid grid-cols-1 sm:grid-cols-2 gap-2 font-sans">
+                    <button type="button" onclick="switchQuizType('pre')" class="py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${quizState.activeType === 'pre' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-white/70 hover:text-navy-900'}">
+                        <i data-lucide="clipboard-list" class="w-4 h-4 ${quizState.activeType === 'pre' ? 'text-sky-400' : 'text-slate-500'}"></i>
+                        <span>1. แบบทดสอบก่อนเรียน (Pre-Test)</span>
+                        ${preScore !== null ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-sky-500/20 text-sky-200">${preScore.total}/6</span>` : ''}
+                    </button>
+                    <button type="button" onclick="switchQuizType('post')" class="py-3 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 ${quizState.activeType === 'post' ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:bg-white/70 hover:text-navy-900'}">
+                        <i data-lucide="award" class="w-4 h-4 ${quizState.activeType === 'post' ? 'text-emerald-400' : 'text-slate-500'}"></i>
+                        <span>2. แบบทดสอบหลังเรียน (Post-Test)</span>
+                        ${postScore !== null ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/20 text-emerald-200">${postScore.total}/6</span>` : ''}
+                    </button>
+                </div>
+            `;
+
+            // กล่องแสดงผลคะแนนรวมและผลคะแนนรายมิติ (เมื่อกดส่งคำตอบแล้ว)
+            let resultSummaryHtml = '';
+            if (isSubmitted && quizState.scores[quizState.activeType]) {
+                const res = quizState.scores[quizState.activeType];
+                const percent = Math.round((res.total / totalQuestions) * 100);
+                let gradeText = '';
+                let gradeColor = '';
+
+                if (percent >= 80) {
+                    gradeText = 'ระดับดีเยี่ยม — คุณมีความเข้าใจและรู้เท่าทันสื่อโฆษณาออนไลน์ครบทั้ง 3 มิติ';
+                    gradeColor = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+                } else if (percent >= 50) {
+                    gradeText = 'ระดับปานกลาง — ผ่านเกณฑ์พื้นฐาน แนะนำทบทวนคำอธิบายเฉลยในข้อที่ตอบผิด';
+                    gradeColor = 'bg-amber-50 border-amber-300 text-amber-900';
+                } else {
+                    gradeText = 'ควรทบทวนเพิ่มเติม — แนะนำกลับไปศึกษาบทเรียนทั้ง 3 มิติแล้วลองทำแบบทดสอบอีกครั้ง';
+                    gradeColor = 'bg-rose-50 border-rose-300 text-rose-900';
+                }
+
+                const otherType = quizState.activeType === 'pre' ? 'post' : 'pre';
+                const otherLabel = quizState.activeType === 'pre' ? 'ไปทำแบบทดสอบหลังเรียน (Post-Test)' : 'กลับไปดูแบบทดสอบก่อนเรียน (Pre-Test)';
+                const primaryNextBtn = quizState.activeType === 'pre'
+                    ? `<button type="button" onclick="navigateTo('digital-law')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors">
+                        <span>เริ่มเข้าสู่บทเรียนที่ 1 (กฎหมายดิจิทัล)</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                       </button>`
+                    : `<button type="button" onclick="navigateTo('references')" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors">
+                        <span>ไปหน้าถัดไป: แหล่งอ้างอิงและผู้จัดทำ</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-400"></i>
+                       </button>`;
+
+                resultSummaryHtml = `
+                    <div id="quiz-result-banner" class="mb-8 p-6 rounded-2xl border-2 ${gradeColor} shadow-sm font-sans">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-black/10">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider opacity-75">ผลการประเมิน • ${currentQuiz.title}</span>
+                                <h3 class="text-2xl sm:text-3xl font-bold mt-1">
+                                    ได้คะแนน ${res.total} / ${totalQuestions} คะแนน <span class="text-lg font-semibold">(${percent}%)</span>
+                                </h3>
+                                <p class="font-sarabun text-sm mt-1.5 font-medium">${gradeText}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5 shrink-0">
+                                <button type="button" onclick="resetCurrentQuiz()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-colors">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i> ทำชุดนี้ใหม่อีกครั้ง
+                                </button>
+                                ${primaryNextBtn}
+                            </div>
+                        </div>
+
+                        <!-- แยกคะแนนรายมิติ -->
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3 rounded-xl bg-white/80 border border-black/5 flex items-center justify-between">
+                                <span class="font-semibold text-slate-700 flex items-center gap-1.5"><i data-lucide="scale" class="w-4 h-4 text-navy-800"></i> กฎหมายดิจิทัล</span>
+                                <span class="font-bold text-navy-900">${res.byDimension.law.correct}/${res.byDimension.law.total} ข้อ</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/80 border border-black/5 flex items-center justify-between">
+                                <span class="font-semibold text-slate-700 flex items-center gap-1.5"><i data-lucide="heart-handshake" class="w-4 h-4 text-emerald-600"></i> จริยธรรมดิจิทัล</span>
+                                <span class="font-bold text-navy-900">${res.byDimension.ethics.correct}/${res.byDimension.ethics.total} ข้อ</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white/80 border border-black/5 flex items-center justify-between">
+                                <span class="font-semibold text-slate-700 flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4 text-sky-600"></i> ความปลอดภัยดิจิทัล</span>
+                                <span class="font-bold text-navy-900">${res.byDimension.security.correct}/${res.byDimension.security.total} ข้อ</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // สร้างรายการคำถามทั้ง 6 ข้อ
+            const questionsHtml = currentQuiz.questions.map((q, qIdx) => {
+                const selectedIdx = userAnswers[q.id];
+                const isCorrect = selectedIdx === q.correctIndex;
+
+                // กล่องสถานการณ์จำลอง (ถ้าข้อนั้นเป็น Scenario-Based)
+                const scenarioBox = q.isScenario ? `
+                    <div class="mb-4 p-4 rounded-xl bg-navy-900 text-slate-100 border border-navy-800">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase mb-1.5 font-sans">
+                            <i data-lucide="file-warning" class="w-4 h-4"></i> คำถามจากสถานการณ์จำลอง (Scenario-Based)
+                        </div>
+                        <p class="font-sarabun text-sm leading-relaxed text-slate-200">${q.scenarioText}</p>
+                    </div>
+                ` : '';
+
+                // ตัวเลือก 4 ข้อ
+                const optionsHtml = q.options.map((optText, optIdx) => {
+                    let optionStyle = 'bg-white border-slate-200 hover:border-emerald-400 hover:bg-slate-50 text-slate-700 cursor-pointer';
+                    let statusIcon = `<span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-xs font-sans shrink-0">${selectedIdx === optIdx ? '<span class="w-2.5 h-2.5 rounded-full bg-navy-900"></span>' : ''}</span>`;
+
+                    if (!isSubmitted) {
+                        if (selectedIdx === optIdx) {
+                            optionStyle = 'bg-emerald-50/80 border-emerald-500 text-navy-900 font-medium ring-1 ring-emerald-500 cursor-pointer';
+                            statusIcon = `<span class="w-5 h-5 rounded-full border-2 border-emerald-600 flex items-center justify-center shrink-0"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span></span>`;
+                        }
+                    } else {
+                        // โหมดเฉลยหลังกดส่งคำตอบ
+                        if (optIdx === q.correctIndex) {
+                            optionStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold cursor-default';
+                            statusIcon = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+                        } else if (selectedIdx === optIdx && optIdx !== q.correctIndex) {
+                            optionStyle = 'bg-rose-50 border-rose-400 text-rose-950 cursor-default';
+                            statusIcon = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+                        } else {
+                            optionStyle = 'bg-slate-50/60 border-slate-200 text-slate-500 cursor-default opacity-80';
+                            statusIcon = `<span class="w-5 h-5 rounded-full border border-slate-300 shrink-0"></span>`;
+                        }
+                    }
+
+                    const clickAttr = !isSubmitted ? `onclick="selectQuizOption('${q.id}', ${optIdx})"` : '';
+
+                    return `
+                        <div ${clickAttr} class="p-3.5 rounded-xl border transition-all flex items-start gap-3 ${optionStyle}">
+                            <div class="mt-0.5">${statusIcon}</div>
+                            <span class="font-sarabun text-sm sm:text-base leading-snug">${optText}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                // กล่องคำอธิบายเฉลยรายข้อ (แสดงเมื่อส่งคำตอบแล้ว)
+                const explanationBox = isSubmitted ? `
+                    <div class="mt-4 p-4 rounded-xl border ${isCorrect ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'}">
+                        <div class="flex items-center gap-2 font-sans text-xs font-bold mb-1.5 ${isCorrect ? 'text-emerald-800' : 'text-amber-900'}">
+                            <i data-lucide="${isCorrect ? 'sparkles' : 'info'}" class="w-4 h-4"></i>
+                            <span>${isCorrect ? 'ตอบถูกต้อง! คำอธิบายเฉลย:' : 'ยังไม่ถูกต้อง — คำอธิบายเฉลยรายข้อ:'}</span>
+                        </div>
+                        <p class="font-sarabun text-sm text-slate-800 leading-relaxed">${q.explanation}</p>
+                    </div>
+                ` : '';
+
+                return `
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white border ${isSubmitted ? (isCorrect ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'} shadow-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 font-sans">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold">
+                                ข้อที่ ${qIdx + 1} / ${totalQuestions}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-medium">
+                                มิติ: ${q.dimension}
+                            </span>
+                        </div>
+                        ${scenarioBox}
+                        <h4 class="font-sans font-bold text-base sm:text-lg text-navy-900 mb-4 leading-snug">
+                            ${q.question}
+                        </h4>
+                        <div class="space-y-2.5">
+                            ${optionsHtml}
+                        </div>
+                        ${explanationBox}
+                    </div>
+                `;
+            }).join('');
+
+            // แถบแจ้งเตือนความครบถ้วนและปุ่มตรวจคำตอบ
+            const actionFooterHtml = !isSubmitted ? `
+                <div id="quiz-validation-msg" class="hidden mt-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-sans flex items-center gap-2">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>
+                    <span>กรุณาเลือกคำตอบให้ครบทั้ง ${totalQuestions} ข้อก่อนกดตรวจคะแนน (ขณะนี้ตอบแล้ว ${answeredCount}/${totalQuestions} ข้อ)</span>
+                </div>
+                <div class="mt-6 p-5 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans">
+                    <div class="text-sm text-slate-700">
+                        ความคืบหน้าการทำแบบทดสอบ: <strong class="text-navy-900">${answeredCount} / ${totalQuestions} ข้อ</strong>
+                    </div>
+                    <button type="button" onclick="submitCurrentQuiz()" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all">
+                        <i data-lucide="check-square" class="w-4 h-4"></i>
+                        ส่งคำตอบและดูเฉลย (${currentQuiz.shortTitle})
+                    </button>
+                </div>
+            ` : '';
+
+            // ประกอบทั้งหมดลงในหน้า Quiz
+            const flowGuideBanner = quizState.activeType === 'pre'
+                ? `<div class="mb-5 p-4 rounded-2xl bg-sky-50 border border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans">
+                        <div class="flex items-start sm:items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0">ขั้นที่ 1</span>
+                            <div class="text-xs sm:text-sm text-sky-950">
+                                <strong>แบบทดสอบก่อนเรียน (Pre-Test):</strong> กรุณาทำแบบทดสอบก่อนเข้าสู่บทเรียน เพื่อวัดพื้นฐานความรู้เดิมของคุณ
+                            </div>
+                        </div>
+                        <button type="button" onclick="navigateTo('digital-law')" class="text-xs font-semibold text-sky-700 hover:text-sky-900 underline shrink-0 self-end sm:self-center">
+                            ข้ามไปหน้าบทเรียน →
+                        </button>
+                   </div>`
+                : `<div class="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3 font-sans">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0">ขั้นท้าย</span>
+                        <div class="text-xs sm:text-sm text-emerald-950">
+                            <strong>แบบทดสอบหลังเรียน (Post-Test):</strong> แบบทดสอบวัดผลหลังศึกษาบทเรียนและกรณีศึกษาครบถ้วนแล้ว
+                        </div>
+                   </div>`;
+
+            root.innerHTML = `
+                ${flowGuideBanner}
+                ${comparisonHtml}
+                ${switcherHtml}
+                <div class="mb-6 p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5 font-sans">
+                        <span class="px-2.5 py-0.5 rounded-md border text-xs font-bold ${currentQuiz.badgeColor}">${currentQuiz.shortTitle}</span>
+                        <span class="text-xs text-slate-500">จำนวน ${totalQuestions} ข้อ • ครอบคลุม 3 มิติ + สถานการณ์จำลอง</span>
+                    </div>
+                    <h3 class="font-sans font-bold text-xl text-navy-900">${currentQuiz.title}</h3>
+                    <p class="font-sarabun text-sm text-slate-600 mt-1">${currentQuiz.subtitle}</p>
+                </div>
+                ${resultSummaryHtml}
+                <div class="space-y-6">
+                    ${questionsHtml}
+                </div>
+                ${actionFooterHtml}
+            `;
+
+            lucide.createIcons();
+        }
+
+        // สลับระหว่าง Pre-Test และ Post-Test
+        function switchQuizType(type) {
+            if (quizBank[type]) {
+                quizState.activeType = type;
+                renderQuizSection();
+            }
+        }
+
+        // บันทึกตัวเลือกที่ผู้เรียนคลิก
+        function selectQuizOption(questionId, optionIndex) {
+            if (quizState.submitted[quizState.activeType]) return;
+            quizState.answers[quizState.activeType][questionId] = optionIndex;
+            renderQuizSection();
+        }
+
+        // ตรวจคำตอบ คำนวณคะแนนรวมและคะแนนรายมิติ
+        function submitCurrentQuiz() {
+            const currentQuiz = quizBank[quizState.activeType];
+            const userAnswers = quizState.answers[quizState.activeType];
+
+            if (Object.keys(userAnswers).length < currentQuiz.questions.length) {
+                const msgBox = document.getElementById('quiz-validation-msg');
+                if (msgBox) {
+                    msgBox.classList.remove('hidden');
+                    msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+
+            let totalCorrect = 0;
+            const byDimension = {
+                law: { correct: 0, total: 0 },
+                ethics: { correct: 0, total: 0 },
+                security: { correct: 0, total: 0 }
+            };
+
+            currentQuiz.questions.forEach(q => {
+                byDimension[q.dimensionKey].total += 1;
+                if (userAnswers[q.id] === q.correctIndex) {
+                    totalCorrect += 1;
+                    byDimension[q.dimensionKey].correct += 1;
+                }
+            });
+
+            quizState.submitted[quizState.activeType] = true;
+            quizState.scores[quizState.activeType] = {
+                total: totalCorrect,
+                byDimension: byDimension
+            };
+
+            renderQuizSection();
+            const banner = document.getElementById('quiz-result-banner');
+            if (banner) {
+                banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // รีเซ็ตแบบทดสอบชุดปัจจุบันเพื่อทำใหม่
+        function resetCurrentQuiz() {
+            quizState.answers[quizState.activeType] = {};
+            quizState.submitted[quizState.activeType] = false;
+            quizState.scores[quizState.activeType] = null;
+            renderQuizSection();
+        }
+
+        // ฟังก์ชันสลับการแสดงผลระหว่างหน้าแรก (Home) และหน้าย่อยทั้ง 6 หน้า
+        function navigateTo(route, quizMode) {
+            const homeView = document.getElementById('view-home');
+            const subpageView = document.getElementById('view-subpage');
+
+            if (quizMode && (quizMode === 'pre' || quizMode === 'post')) {
+                quizState.activeType = quizMode;
+            }
+            
+            // อัปเดต URL Hash โดยไม่ทำให้หน้ากระตุก
+            if (window.location.hash !== '#' + route) {
+                history.pushState(null, '', '#' + route);
+            }
+
+            // ปิดเมนูมือถือหากเปิดอยู่
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+
+            // อัปเดตสถานะ Active ของปุ่มเมนูทั้ง Desktop และ Mobile
+            updateActiveNav(route);
+
+            if (route === 'home' || !subpageData[route]) {
+                homeView.classList.remove('hidden');
+                subpageView.classList.add('hidden');
+            } else {
+                const data = subpageData[route];
+                homeView.classList.add('hidden');
+                subpageView.classList.remove('hidden');
+
+                // เติมข้อมูลลงในหน้าตัวอย่าง
+                document.getElementById('subpage-badge').textContent = data.badge;
+                document.getElementById('subpage-subtitle').textContent = data.subtitle;
+                document.getElementById('subpage-title').textContent = data.title;
+                document.getElementById('subpage-body').innerHTML = data.content;
+                
+                const nextBtn = document.getElementById('subpage-next-btn');
+                document.getElementById('subpage-next-label').textContent = data.nextLabel;
+                nextBtn.onclick = () => navigateTo(data.nextRoute, data.nextMode);
+
+                // อัปเดตไอคอนหัวข้อ
+                const iconBox = document.getElementById('subpage-icon-box');
+                iconBox.innerHTML = `<i data-lucide="${data.icon}" class="w-7 h-7"></i>`;
+
+                if (route === 'quiz') {
+                    const dynamicNextRoute = quizState.activeType === 'pre' ? 'digital-law' : 'references';
+                    const dynamicNextLabel = quizState.activeType === 'pre'
+                        ? 'เข้าสู่บทเรียนที่ 1: 2. กฎหมายดิจิทัล'
+                        : 'หน้าถัดไป: 7. แหล่งอ้างอิงและผู้จัดทำ';
+                    document.getElementById('subpage-next-label').textContent = dynamicNextLabel;
+                    nextBtn.onclick = () => navigateTo(dynamicNextRoute);
+                    renderQuizSection();
+                } else {
+                    lucide.createIcons();
+                }
+            }
+
+            // เลื่อนหน้าจอขึ้นด้านบนสุดอย่างนุ่มนวล
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // อัปเดตสีของเมนูนำทางที่กำลังเปิดใช้งาน
+        function updateActiveNav(activeRoute) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.route === activeRoute) {
+                    link.classList.add('bg-navy-900', 'text-white', 'shadow-xs');
+                    link.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+                } else {
+                    link.classList.remove('bg-navy-900', 'text-white', 'shadow-xs');
+                    link.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                if (link.dataset.route === activeRoute) {
+                    link.classList.add('bg-emerald-50', 'text-emerald-800', 'font-semibold');
+                    link.classList.remove('text-slate-700', 'hover:bg-slate-50');
+                } else {
+                    link.classList.remove('bg-emerald-50', 'text-emerald-800', 'font-semibold');
+                    link.classList.add('text-slate-700', 'hover:bg-slate-50');
+                }
+            });
+        }
+
+        // ฟังก์ชันสลับตัวอย่างการ์ดตรวจสอบโฆษณาใน Hero Section
+        function toggleAdPreview(mode) {
+            const btnRisk = document.getElementById('btn-sample-risk');
+            const btnSafe = document.getElementById('btn-sample-safe');
+            const contentRisk = document.getElementById('preview-content-risk');
+            const contentSafe = document.getElementById('preview-content-safe');
+
+            if (mode === 'risk') {
+                btnRisk.className = 'py-2 px-3 rounded-lg bg-white text-rose-600 shadow-sm transition-all flex items-center justify-center gap-1.5';
+                btnSafe.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5';
+                contentRisk.classList.remove('hidden');
+                contentSafe.classList.add('hidden');
+            } else {
+                btnSafe.className = 'py-2 px-3 rounded-lg bg-white text-emerald-700 shadow-sm transition-all flex items-center justify-center gap-1.5';
+                btnRisk.className = 'py-2 px-3 rounded-lg text-slate-600 hover:text-navy-900 transition-all flex items-center justify-center gap-1.5';
+                contentSafe.classList.remove('hidden');
+                contentRisk.classList.add('hidden');
+            }
+        }
+
+        // เปิด-ปิดเมนูมือถือ
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        });
+
+        // รองรับการกดปุ่ม Back/Forward ของเบราว์เซอร์
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '') || 'home';
+            navigateTo(hash);
+        });
+
+        // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บ
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const initialHash = window.location.hash.replace('#', '') || 'home';
+            navigateTo(initialHash);
+        });
+    </script>
+</body>
+</html>
